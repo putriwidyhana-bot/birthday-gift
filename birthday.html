@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Quest: For My Dear Husband</title>
+    <style>
+        :root {
+            --pink-primary: #ff5e78; /* Warna pink dari desainmu */
+            --orange-soft: #febd61; /* Warna baju wanita di desain */
+            --cream-bg: #fff1d6; /* Warna background kotak-kotak */
+            --white-glass: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--cream-bg);
+            overflow: hidden;
+        }
+
+        /* Container Utama yang menyatu dengan gambar Canva */
+        .level-container {
+            width: 900px;
+            height: 500px;
+            border-radius: 20px;
+            border: 10px solid var(--pink-primary);
+            box-shadow: 0 15px 35px rgba(255, 94, 120, 0.2);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        /* Mengatur background per level */
+        #level1 { background-image: url('1.png'); }
+        #level2 { background-image: url('2.png'); }
+        #level3 { background-image: url('3.png'); }
+        #level4 { background-image: url('4.png'); }
+
+        /* Kotak Putih Tengah agar mirip pop-up di Screenshot 2026-05-10 205317.png */
+        .content-box {
+            background: var(--white-glass);
+            padding: 40px;
+            border-radius: 35px; /* Lebih membulat sesuai screenshot */
+            text-align: center;
+            width: 420px;
+            border: 3px solid var(--pink-primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            z-index: 20;
+        }
+
+        .hidden { display: none; }
+
+        h1 { 
+            color: var(--pink-primary); 
+            font-size: 26px; 
+            margin-top: 0; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+
+        p { color: #555; font-weight: 500; line-height: 1.6; font-size: 16px; }
+
+        /* Input style sesuai Screenshot 2026-05-10 205317.png */
+        input {
+            width: 90%;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid var(--pink-primary);
+            border-radius: 15px;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            color: #555;
+        }
+
+        /* Tombol sesuai Screenshot 2026-05-10 205317.png */
+        .btn {
+            background-color: var(--pink-primary);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 6px 0px #d6455c; /* Efek 3D tombol */
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0px #d6455c; }
+        .btn:active { transform: translateY(4px); box-shadow: none; }
+
+        #btn-no { position: absolute; transition: 0.1s ease; }
+        
+        #typing { font-weight: bold; color: var(--pink-primary); font-style: italic; line-height: 1.6; }
+
+        /* Glitter Effect */
+        .glitter {
+            position: absolute;
+            color: var(--pink-primary);
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="level-container" id="level1">
+        <div class="content-box">
+            <h1>Level 1: Our Key</h1>
+            <p>Every great story has a beginning. To enter my heart's vault, please enter the date that changed our lives forever.</p>
+            <input type="password" id="pin" placeholder="Enter our secret code...">
+            <br>
+            <button class="btn" onclick="checkPin()">Unlock My Heart</button>
+        </div>
+    </div>
+
+    <div class="level-container hidden" id="level2">
+        <div class="content-box">
+            <h1>Level 2: Pure Devotion</h1>
+            <p>Through every up and down, you have been my rock. Do you promise to be my best friend and partner in every adventure life brings?</p>
+            <div style="height: 100px; position: relative; margin-top: 20px;">
+                <button class="btn" onclick="nextLevel(2, 3)">Forever Yours ❤️</button>
+                <button class="btn" id="btn-no" onmouseover="moveButton()">I'm not sure</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="level-container hidden" id="level3">
+        <div class="content-box">
+            <h1>Level 3: The Reflection</h1>
+            <p>Looking back at our journey as husband and wife, I see so much love. Are you ready for your final birthday surprise?</p>
+            <button class="btn" onclick="nextLevel(3, 4)">Take Me There! 🎁</button>
+        </div>
+    </div>
+
+    <div class="level-container hidden" id="level4">
+        <div class="content-box" style="width: 480px;">
+            <h1>Mission Complete! 🏆</h1>
+            <span id="typing"></span>
+            <p style="margin-top: 20px; font-size: 13px; color: #888;">Tap the heart 5 times to reveal your real gift!</p>
+            <div style="font-size: 55px; cursor: pointer; animation: heartbeat 1.5s infinite; display: inline-block;" onclick="secretGift()">❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // Membuat efek partikel hati/glitter
+        function createGlitter() {
+            const glitter = document.createElement('div');
+            glitter.innerHTML = '✨❤️';
+            glitter.classList.add('glitter');
+            glitter.style.left = Math.random() * 100 + 'vw';
+            glitter.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(glitter);
+            setTimeout(() => glitter.remove(), 5000);
+        }
+        setInterval(createGlitter, 400);
+
+        function checkPin() {
+            const pin = document.getElementById('pin').value;
+            // PIN diperbarui menjadi 111605
+            if(pin === '111605') {
+                document.getElementById('level1').classList.add('hidden');
+                document.getElementById('level2').classList.remove('hidden');
+            } else {
+                alert("Incorrect code. Think of our most special moment! 😜");
+            }
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.left = x + 'px'; 
+            btn.style.top = y + 'px';
+            btn.style.position = 'fixed';
+        }
+
+        function nextLevel(current, next) {
+            document.getElementById('level' + current).classList.add('hidden');
+            document.getElementById('level' + next).classList.remove('hidden');
+            if(next === 4) startTyping();
+        }
+
+        const message = "Happy Birthday to my wonderful Husband! You are the light in my world and the peace in my heart. Thank you for being the most amazing partner a woman could ever dream of. Today, we celebrate YOU. I love you more than words can express! ✨❤️";
+        let i = 0;
+        function startTyping() {
+            if (i < message.length) {
+                document.getElementById("typing").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(startTyping, 45);
+            }
+        }
+
+        let count = 0;
+        function secretGift() {
+            count++;
+            if (count === 5) {
+                alert("SURPRISE! 🎊 Check your WhatsApp right now, Husband! I love you! ❤️");
+                count = 0; 
+            }
+        }
+    </script>
+</body>
+</html>
